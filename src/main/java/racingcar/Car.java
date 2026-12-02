@@ -8,12 +8,20 @@ public class Car {
     private int position = 0;
 
     public Car(String name) {
+        validateCarName(name);
         this.name = name;
     }
 
     public void move() {
         int number = getRandomNumber();
         moveIfPossible(number);
+    }
+
+    private void validateCarName(String name){
+        InputValidator.validateNullOrEmpty(name);
+        if(name.length() > 5){
+            throw new IllegalArgumentException("[ERROR] 자동차의 이름의 길이는 5 이하로 가능합니다.");
+        }
     }
 
     private void moveIfPossible(int number) {
