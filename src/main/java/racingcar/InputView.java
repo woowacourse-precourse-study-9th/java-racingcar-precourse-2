@@ -3,7 +3,11 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Console;
 
 public class InputView {
-    public static String readUserInput(){
-        return Console.readLine();
+
+    public String readUserInput(){
+        String input = Console.readLine();
+        InputValidator.validateNullOrEmpty(input);
+
+        return input;
     }
 }
