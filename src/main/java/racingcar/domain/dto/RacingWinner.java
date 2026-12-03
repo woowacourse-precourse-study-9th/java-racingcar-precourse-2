@@ -10,7 +10,7 @@ public class RacingWinner {
         this.winners = new ArrayList<>(winners);
     }
 
-    public static RacingWinner of(List<String> winners){
+    public static RacingWinner of(List<String> winners) {
         return new RacingWinner(winners);
     }
 

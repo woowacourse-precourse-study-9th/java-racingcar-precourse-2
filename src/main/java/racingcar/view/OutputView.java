@@ -28,7 +28,11 @@ public class OutputView {
         printlnString(sb.toString());
     }
 
-    public void printRacingWinner(RacingWinner racingWinner){
+    private String positionToDistanceMark(int position) {
+        return String.join("", Collections.nCopies(position, OutputMessage.DASH_MARK.getMessage()));
+    }
+
+    public void printRacingWinner(RacingWinner racingWinner) {
         StringBuilder sb = new StringBuilder();
 
         sb.append(OutputMessage.WINNER_MESSAGE.getMessage())
@@ -38,12 +42,16 @@ public class OutputView {
         printlnString(sb.toString());
     }
 
-    private String winnerListToString(RacingWinner racingWinners){
+    private String winnerListToString(RacingWinner racingWinners) {
         return String.join(", ", racingWinners.getWinnerList());
     }
 
-    private String positionToDistanceMark(int position) {
-        return String.join("", Collections.nCopies(position, OutputMessage.DASH_MARK.getMessage()));
+    public void printErrorMessage(String message) {
+        System.out.println(message);
+    }
+
+    public void printEmptyLine() {
+        System.out.println();
     }
 
     private void printlnString(String message) {
@@ -52,13 +60,5 @@ public class OutputView {
 
     private void printlnMessage(OutputMessage message) {
         System.out.println(message.getMessage());
-    }
-
-    public void printEmptyLine() {
-        System.out.println();
-    }
-
-    public void printErrorMessage(String message){
-        System.out.println(message);
     }
 }

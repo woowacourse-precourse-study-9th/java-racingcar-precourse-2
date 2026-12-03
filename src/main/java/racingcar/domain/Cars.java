@@ -10,7 +10,7 @@ public class Cars {
     private static final String CAR_NAMES_DELIMITER = ",";
     public static final int INIT_MAX_POSITION = -1;
 
-    private List<Car> carList;
+    private final List<Car> carList;
 
     private Cars(List<Car> carList) {
         this.carList = new ArrayList<>(carList);
@@ -25,8 +25,8 @@ public class Cars {
         return new Cars(carListFromInput);
     }
 
-    public void move(){
-        for(Car car : carList){
+    public void move() {
+        for (Car car : carList) {
             car.move();
         }
     }
@@ -40,12 +40,12 @@ public class Cars {
         return carsStatus;
     }
 
-    public RacingWinner findRacingWinner(){
+    public RacingWinner findRacingWinner() {
         List<String> winnerList = new ArrayList<>();
         int maxPosition = findMaxPosition();
 
-        for(CarStatus carStatus : getCarsStatuses()){
-            if(maxPosition == carStatus.getPosition()){
+        for (CarStatus carStatus : getCarsStatuses()) {
+            if (maxPosition == carStatus.getPosition()) {
                 winnerList.add(carStatus.getName());
             }
         }
@@ -53,11 +53,11 @@ public class Cars {
         return RacingWinner.of(winnerList);
     }
 
-    private int findMaxPosition(){
+    private int findMaxPosition() {
         int maxPosition = INIT_MAX_POSITION;
-        for(CarStatus carStatus : getCarsStatuses()){
+        for (CarStatus carStatus : getCarsStatuses()) {
             int carPosition = carStatus.getPosition();
-            if(maxPosition < carPosition){
+            if (maxPosition < carPosition) {
                 maxPosition = carPosition;
             }
         }

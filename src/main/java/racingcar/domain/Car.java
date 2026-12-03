@@ -2,11 +2,16 @@ package racingcar.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.domain.dto.CarStatus;
-import racingcar.view.InputValidator;
+import racingcar.exception.RacingCarErrorMessage;
+import racingcar.exception.RacingCarException;
 
 public class Car {
     private static final int MIN_MOVE_VALUE = 4;
     public static final int INIT_POSITION = 0;
+    public static final int MIN_RANDOM_VALUE = 0;
+    public static final int MAX_RANDOM_VALUE = 9;
+    public static final int MAX_NAME_LENGTH = 5;
+
     private final String name;
     private int position;
 
@@ -29,13 +34,6 @@ public class Car {
         return CarStatus.of(name, position);
     }
 
-    private static void validateCarName(String name) {
-        InputValidator.validateNullOrEmpty(name);
-        if (name.length() > 5) {
-            throw new IllegalArgumentException("[ERROR] 자동차의 이름의 길이는 5 이하로 가능합니다.");
-        }
-    }
-
     private void moveIfPossible(int number) {
         if (number >= MIN_MOVE_VALUE) {
             position++;
@@ -43,6 +41,20 @@ public class Car {
     }
 
     private int getRandomNumber() {
-        return Randoms.pickNumberInRange(INIT_POSITION, 9);
+        return Randoms.pickNumberInRange(MIN_RANDOM_VALUE, MAX_RANDOM_VALUE);
+    }
+
+    private static void validateCarName(String name) {
+        validateNullOrEmpty(name);
+
+        if (name.length() > MAX_NAME_LENGTH) {
+            throw new RacingCarException(RacingCarErrorMessage.CAR_NAME_OUT_OF_RANGE);
+        }
+    }
+
+    private static void validateNullOrEmpty(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new RacingCarException(RacingCarErrorMessage.INPUT_NULL_OR_EMPTY);
+        }
     }
 }

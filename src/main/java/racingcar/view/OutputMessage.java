@@ -8,7 +8,7 @@ public enum OutputMessage {
     DASH_MARK("-"),
     COLON_DELIMITER(" : ");
 
-    private String message;
+    private final String message;
 
     OutputMessage(String message) {
         this.message = message;
