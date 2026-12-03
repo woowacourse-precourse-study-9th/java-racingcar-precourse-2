@@ -1,8 +1,8 @@
 package racingcar.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
-import racingcar.CarStatus;
-import racingcar.InputValidator;
+import racingcar.domain.dto.CarStatus;
+import racingcar.view.InputValidator;
 
 public class Car {
     private static final int MIN_MOVE_VALUE = 4;

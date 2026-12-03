@@ -2,7 +2,8 @@ package racingcar.domain;
 
 import java.util.ArrayList;
 import java.util.List;
-import racingcar.CarStatus;
+import racingcar.domain.dto.CarStatus;
+import racingcar.domain.dto.RacingWinner;
 
 public class Cars {
     private static final int CAR_NAMES_SPLIT_LIMIT = -1;

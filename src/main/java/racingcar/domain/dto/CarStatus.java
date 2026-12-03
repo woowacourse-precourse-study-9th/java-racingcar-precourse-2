@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.domain.dto;
 
 public class CarStatus {
     private final String name;

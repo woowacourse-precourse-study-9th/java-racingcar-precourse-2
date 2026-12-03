@@ -1,9 +1,9 @@
 package racingcar.controller;
 
 import java.util.function.Supplier;
-import racingcar.CarStatus;
-import racingcar.InputView;
-import racingcar.OutputView;
+import racingcar.domain.dto.CarStatus;
+import racingcar.view.InputView;
+import racingcar.view.OutputView;
 import racingcar.domain.Cars;
 
 public class CarRacingController {

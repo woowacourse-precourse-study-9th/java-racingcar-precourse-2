@@ -1,7 +1,8 @@
-package racingcar;
+package racingcar.view;
 
 import java.util.Collections;
-import racingcar.domain.RacingWinner;
+import racingcar.domain.dto.CarStatus;
+import racingcar.domain.dto.RacingWinner;
 
 public class OutputView {
     public void printAskNameMessage() {
