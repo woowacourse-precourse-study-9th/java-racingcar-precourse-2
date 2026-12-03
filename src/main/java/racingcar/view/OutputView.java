@@ -36,7 +36,7 @@ public class OutputView {
         StringBuilder sb = new StringBuilder();
 
         sb.append(OutputMessage.WINNER_MESSAGE.getMessage())
-                .append(OutputMessage.COLON_DELIMITER)
+                .append(OutputMessage.COLON_DELIMITER.getMessage())
                 .append(winnerListToString(racingWinner));
 
         printlnString(sb.toString());
