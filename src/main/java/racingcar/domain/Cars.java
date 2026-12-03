@@ -23,13 +23,41 @@ public class Cars {
         return new Cars(carListFromInput);
     }
 
-    public List<CarStatus> move() {
-        List<CarStatus> result = new ArrayList<>();
+    public void move(){
+        for(Car car : carList){
+            car.move();
+        }
+    }
+
+    public List<CarStatus> getCarsStatuses() {
+        List<CarStatus> carsStatus = new ArrayList<>();
         for (Car car : carList) {
-            result.add(car.move());
+            carsStatus.add(car.getCarStatus());
         }
 
-        return result;
+        return new ArrayList<>(carsStatus);
+    }
+
+    public List<RacingWinner> getRacingWinner(){
+        List<RacingWinner> winnerList = new ArrayList<>();
+        List<CarStatus> carStatuses = getCarsStatuses();
+
+        int maxPosition = -1;
+        for(CarStatus carStatus : carStatuses){
+            int position = carStatus.getPosition();
+
+            if(position < maxPosition){
+                continue;
+            }
+
+            if(position > maxPosition){
+                maxPosition = position;
+                winnerList = new ArrayList<>();
+            }
+            winnerList.add(RacingWinner.of(carStatus.getName()));
+        }
+
+        return new ArrayList<>(winnerList);
     }
 
 }
