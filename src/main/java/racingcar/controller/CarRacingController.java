@@ -1,5 +1,6 @@
 package racingcar.controller;
 
+import java.util.function.Supplier;
 import racingcar.CarStatus;
 import racingcar.InputView;
 import racingcar.OutputView;
@@ -11,9 +12,9 @@ public class CarRacingController {
     OutputView outputView = new OutputView();
 
     public void play() {
-        Cars racingCars = readUserRacingCars();
+        Cars racingCars = retryUntilPass(this::readUserRacingCars);
 
-        int tryCount = readUserTryCount();
+        int tryCount = retryUntilPass(this::readUserTryCount);
 
         playRacing(tryCount, racingCars);
 
@@ -55,5 +56,15 @@ public class CarRacingController {
         String names = inputView.readUserInput();
         Cars racingCars = Cars.from(names);
         return racingCars;
+    }
+
+    private <T> T retryUntilPass(Supplier<T> method){
+        while(true){
+            try{
+                return method.get();
+            }catch (IllegalArgumentException e){
+                outputView.printErrorMessage(e.getMessage());
+            }
+        }
     }
 }
