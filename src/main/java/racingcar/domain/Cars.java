@@ -36,7 +36,7 @@ public class Cars {
             carsStatus.add(car.getCarStatus());
         }
 
-        return new ArrayList<>(carsStatus);
+        return carsStatus;
     }
 
     public List<RacingWinner> findRacingWinner(){
@@ -49,7 +49,7 @@ public class Cars {
             }
         }
 
-        return new ArrayList<>(winnerList);
+        return winnerList;
     }
 
     private int findMaxPosition(){
