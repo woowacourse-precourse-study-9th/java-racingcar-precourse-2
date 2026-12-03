@@ -9,7 +9,7 @@ public class CarStatus {
         this.position = position;
     }
 
-    public static CarStatus of(String name, int position){
+    public static CarStatus of(String name, int position) {
         return new CarStatus(name, position);
     }
 

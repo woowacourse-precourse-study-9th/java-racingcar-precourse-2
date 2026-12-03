@@ -7,6 +7,7 @@ import racingcar.CarStatus;
 public class Cars {
     private static final int CAR_NAMES_SPLIT_LIMIT = -1;
     private static final String CAR_NAMES_DELIMITER = ",";
+    public static final int INIT_MAX_POSITION = -1;
 
     private List<Car> carList;
 
@@ -38,26 +39,29 @@ public class Cars {
         return new ArrayList<>(carsStatus);
     }
 
-    public List<RacingWinner> getRacingWinner(){
+    public List<RacingWinner> findRacingWinner(){
         List<RacingWinner> winnerList = new ArrayList<>();
-        List<CarStatus> carStatuses = getCarsStatuses();
+        int maxPosition = findMaxPosition();
 
-        int maxPosition = -1;
-        for(CarStatus carStatus : carStatuses){
-            int position = carStatus.getPosition();
-
-            if(position < maxPosition){
-                continue;
+        for(CarStatus carStatus : getCarsStatuses()){
+            if(maxPosition == carStatus.getPosition()){
+                winnerList.add(RacingWinner.of(carStatus.getName()));
             }
-
-            if(position > maxPosition){
-                maxPosition = position;
-                winnerList = new ArrayList<>();
-            }
-            winnerList.add(RacingWinner.of(carStatus.getName()));
         }
 
         return new ArrayList<>(winnerList);
+    }
+
+    private int findMaxPosition(){
+        int maxPosition = INIT_MAX_POSITION;
+        for(CarStatus carStatus : getCarsStatuses()){
+            int carPosition = carStatus.getPosition();
+            if(maxPosition < carPosition){
+                maxPosition = carPosition;
+            }
+        }
+
+        return maxPosition;
     }
 
 }
