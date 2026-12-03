@@ -1,15 +1,15 @@
 package racingcar.domain;
 
 public class CarRacing {
-    private final int tryCount;
+    private final Cars cars;
 
-    public CarRacing(int tryCount) {
-        this.tryCount = tryCount;
+    public CarRacing(Cars cars) {
+        this.cars = cars;
     }
 
-    public void startRacing(){
+    public void startRacing(int tryCount){
         for(int i = 0; i < tryCount; i++){
-
+            cars.move();
         }
     }
 }

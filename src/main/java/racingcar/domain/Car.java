@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.CarStatus;
 import racingcar.InputValidator;
 
 public class Car {
@@ -17,9 +18,11 @@ public class Car {
         return new Car(name);
     }
 
-    public void move() {
+    public CarStatus move() {
         int number = getRandomNumber();
         moveIfPossible(number);
+
+        return CarStatus.of(name,position);
     }
 
     private static void validateCarName(String name){
