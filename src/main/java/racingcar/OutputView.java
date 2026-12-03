@@ -1,6 +1,7 @@
 package racingcar;
 
 import java.util.Collections;
+import racingcar.domain.RacingWinner;
 
 public class OutputView {
     public void printAskNameMessage() {
@@ -12,7 +13,8 @@ public class OutputView {
     }
 
     public void printMoveResultMessage() {
-        printlnMessage(OutputMessage.EXECUTE_RESULT);
+        printEmptyLine();
+        printlnMessage(OutputMessage.EXECUTE_RESULT_MESSAGE);
     }
 
     public void printCarStatus(CarStatus carStatus) {
@@ -25,6 +27,20 @@ public class OutputView {
         printlnString(sb.toString());
     }
 
+    public void printRacingWinner(RacingWinner racingWinner){
+        StringBuilder sb = new StringBuilder();
+
+        sb.append(OutputMessage.WINNER_MESSAGE.getMessage())
+                .append(OutputMessage.COLON_DELIMITER)
+                .append(winnerListToString(racingWinner));
+
+        printlnString(sb.toString());
+    }
+
+    private String winnerListToString(RacingWinner racingWinners){
+        return String.join(", ", racingWinners.getWinnerList());
+    }
+
     private String positionToDistanceMark(int position) {
         return String.join("", Collections.nCopies(position, OutputMessage.DASH_MARK.getMessage()));
     }
@@ -35,5 +51,9 @@ public class OutputView {
 
     private void printlnMessage(OutputMessage message) {
         System.out.println(message.getMessage());
+    }
+
+    public void printEmptyLine() {
+        System.out.println();
     }
 }

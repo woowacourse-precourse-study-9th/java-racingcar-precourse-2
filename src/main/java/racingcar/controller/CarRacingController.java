@@ -1,0 +1,59 @@
+package racingcar.controller;
+
+import racingcar.CarStatus;
+import racingcar.InputView;
+import racingcar.OutputView;
+import racingcar.domain.Cars;
+
+public class CarRacingController {
+
+    InputView inputView = new InputView();
+    OutputView outputView = new OutputView();
+
+    public void play() {
+        Cars racingCars = readUserRacingCars();
+
+        int tryCount = readUserTryCount();
+
+        playRacing(tryCount, racingCars);
+
+        printWinners(racingCars);
+    }
+
+    private void printWinners(Cars racingCars) {
+        outputView.printRacingWinner(racingCars.findRacingWinner());
+    }
+
+    private void playRacing(int tryCount, Cars racingCars) {
+        outputView.printMoveResultMessage();
+
+        for (int count = 0; count < tryCount; count++) {
+            moveRacingCars(racingCars);
+            printCarStatus(racingCars);
+            outputView.printEmptyLine();
+        }
+    }
+
+    private static void moveRacingCars(Cars racingCars) {
+        racingCars.move();
+    }
+
+    private void printCarStatus(Cars racingCars) {
+        for (CarStatus carStatus : racingCars.getCarsStatuses()) {
+            outputView.printCarStatus(carStatus);
+        }
+    }
+
+    private int readUserTryCount() {
+        outputView.printAskTryCountMessage();
+        int tryCount = inputView.readUserInputToInt();
+        return tryCount;
+    }
+
+    private Cars readUserRacingCars() {
+        outputView.printAskNameMessage();
+        String names = inputView.readUserInput();
+        Cars racingCars = Cars.from(names);
+        return racingCars;
+    }
+}

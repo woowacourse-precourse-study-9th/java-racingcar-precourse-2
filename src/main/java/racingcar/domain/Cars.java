@@ -39,17 +39,17 @@ public class Cars {
         return carsStatus;
     }
 
-    public List<RacingWinner> findRacingWinner(){
-        List<RacingWinner> winnerList = new ArrayList<>();
+    public RacingWinner findRacingWinner(){
+        List<String> winnerList = new ArrayList<>();
         int maxPosition = findMaxPosition();
 
         for(CarStatus carStatus : getCarsStatuses()){
             if(maxPosition == carStatus.getPosition()){
-                winnerList.add(RacingWinner.of(carStatus.getName()));
+                winnerList.add(carStatus.getName());
             }
         }
 
-        return winnerList;
+        return RacingWinner.of(winnerList);
     }
 
     private int findMaxPosition(){

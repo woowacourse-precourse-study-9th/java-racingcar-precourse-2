@@ -4,17 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RacingWinner {
-    private final String winnerName;
+    private final List<String> winners;
 
-    private RacingWinner(String name) {
-        this.winnerName = name;
+    private RacingWinner(List<String> winners) {
+        this.winners = new ArrayList<>(winners);
     }
 
-    public static RacingWinner of(String name){
-        return new RacingWinner(name);
+    public static RacingWinner of(List<String> winners){
+        return new RacingWinner(winners);
     }
 
-    public String getWinnerList() {
-        return winnerName;
+    public List<String> getWinnerList() {
+        return new ArrayList<>(winners);
     }
 }
