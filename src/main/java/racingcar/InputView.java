@@ -10,4 +10,11 @@ public class InputView {
 
         return input;
     }
+
+    public int readUserInputToInt(){
+        String input = readUserInput();
+        InputValidator.validateParseInt(input);
+
+        return Integer.parseInt(input);
+    }
 }
