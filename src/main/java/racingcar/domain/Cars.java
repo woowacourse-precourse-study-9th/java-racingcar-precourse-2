@@ -8,7 +8,7 @@ import racingcar.domain.dto.RacingWinner;
 public class Cars {
     private static final int CAR_NAMES_SPLIT_LIMIT = -1;
     private static final String CAR_NAMES_DELIMITER = ",";
-    public static final int INIT_MAX_POSITION = -1;
+    private static final int INIT_MAX_POSITION = -1;
 
     private final List<Car> carList;
 

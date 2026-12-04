@@ -62,7 +62,7 @@
 - domain : 게임에 대한 규칙과 동작을 구현
     - `Car` : 자동차 경주에서 자동차를 책임지며, 자동차 이름, 현재 위치 등의 자동차 상태를 책임진다.
     - `Cars` : 자동차 객체들의 생성, 관리 및 책임지는 일급 컬렉션 객체
-    - `GameResult` : 우승자의 이름을 전달을 책임진다.
+    - `RacingWinner` : 우승자의 이름을 전달을 책임진다.
 - exception : 게임에서 발생하는 오류 정의
     - `RacingErrorMessage` : 오류 메세지 정의
     - `RacingException` : 게임 예외 정의
