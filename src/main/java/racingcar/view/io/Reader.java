@@ -14,6 +14,7 @@ public class Reader {
         String input = Console.readLine();
         validateNotEndDelimiter(input, delimiter);
         List<String> inputs = Arrays.stream(input.split(delimiter))
+                .map(String::trim)
                 .collect(Collectors.toList());
 
         inputs.forEach(this::validateNotBLANK);

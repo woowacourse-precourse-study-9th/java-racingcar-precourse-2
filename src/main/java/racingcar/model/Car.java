@@ -14,6 +14,7 @@ public class Car {
     // 추가 기능 구현
 
     private void validateNameLengthRange(String name) {
+        name = name.trim();
         if(name.length() < 1 || name.length() > 5){
             throw RacingException.INVALID_CAR_NAME.makeException();
         }
