@@ -1,4 +1,4 @@
-package racingcar.model.handler;
+package racingcar.exception.handler;
 
 import racingcar.view.OutputView;
 

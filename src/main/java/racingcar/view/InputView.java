@@ -14,4 +14,10 @@ public class InputView {
         printer.printOutputMessage(OutputMessage.READ_CAR_NAMES_MESSAGE);
         return reader.readCarNames(DELIMITER);
     }
+
+    public int readTryCount() {
+        printer.printOutputMessage(OutputMessage.READ_TRY_COUNT_MESSAGE);
+
+        return reader.getInteger();
+    }
 }

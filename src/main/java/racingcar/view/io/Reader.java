@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 
 public class Reader {
 
+
     public List<String> readCarNames(String delimiter) {
 
         String input = Console.readLine();
@@ -33,5 +34,21 @@ public class Reader {
             throw RacingException.INVALID_INPUT_FORMAT.makeException();
         }
     }
+
+    public int getInteger() {
+        return parseInt(Console.readLine());
+    }
+
+    private int parseInt(String input) {
+
+        try{
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e){
+            throw  RacingException.INVALID_INPUT_NUMBER.makeException();
+        }
+    }
+
+
+
 
 }

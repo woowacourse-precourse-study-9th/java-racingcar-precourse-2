@@ -1,9 +1,9 @@
 package racingcar.controller;
 
-import racingcar.exception.RacingException;
 import racingcar.model.Car;
 import racingcar.model.Cars;
-import racingcar.model.handler.RetryHandler;
+import racingcar.exception.handler.RetryHandler;
+import racingcar.model.TryCount;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -17,6 +17,11 @@ public class RacingController {
 
     public void run(){
         Cars cars = retryHandler.getOrRetry(this::readCarNames);
+        TryCount tryCount = retryHandler.getOrRetry(this::readTryCount);
+    }
+
+    private TryCount readTryCount() {
+        return new TryCount(inputView.readTryCount());
     }
 
     private Cars readCarNames() {
