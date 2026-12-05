@@ -2,7 +2,9 @@ package racingcar.exception;
 
 public enum RacingException {
     INVALID_INPUT_FORMAT("입력 형식이 잘못되었습니다"),
-    BLANK_INPUT("입력 값이 비어있습니다.");
+    BLANK_INPUT("입력 값이 비어있습니다."),
+    INVALID_CAR_NAME("자동차 이름은 1~5글자 사이여야 합니다."),
+    INVALID_CARS_SIZE("자동차는 2대 이상이여야 합니다.");
 
     private final String message;
     private final IllegalArgumentException exception;
