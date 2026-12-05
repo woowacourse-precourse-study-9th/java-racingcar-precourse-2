@@ -7,6 +7,10 @@ public class RacingController {
     InputView inputView = new InputView();
     OutputView outputView = new OutputView();
     public void run(){
+        readCarNames();
+    }
 
+    private void readCarNames() {
+        inputView.readCarNames();
     }
 }
