@@ -23,5 +23,12 @@ public class Cars {
     }
 
     private void validateDuplicateCarName(List<Car> cars) {
+        int count = (int) cars.stream()
+                .distinct()
+                .count();
+
+        if(cars.size() != count){
+            throw RacingException.DUPLICATED_CAR_NAME.makeException();
+        }
     }
 }
