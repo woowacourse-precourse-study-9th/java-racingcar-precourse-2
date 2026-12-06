@@ -3,6 +3,7 @@ package racingcar.controller;
 import racingcar.model.Car;
 import racingcar.model.Cars;
 import racingcar.exception.handler.RetryHandler;
+import racingcar.model.Result;
 import racingcar.model.TryCount;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
@@ -23,11 +24,11 @@ public class RacingController {
             racing(cars);
             tryCount.decrease();
         }
-
+        outputView.printRacingResult(new Result(cars));
     }
 
     private void racing(Cars cars) {
-        List<Car> carList = cars.foreach();
+        List<Car> carList = cars.moveForeach();
         outputView.printRacing(carList);
     }
 

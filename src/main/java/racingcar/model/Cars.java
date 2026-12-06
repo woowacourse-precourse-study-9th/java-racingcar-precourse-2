@@ -5,8 +5,9 @@ import racingcar.exception.RacingException;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Consumer;
 
-public class Cars {
+public class Cars  {
 
     private final List<Car> cars;
 
@@ -34,10 +35,15 @@ public class Cars {
         }
     }
 
-    public List<Car> foreach() {
+    public List<Car> moveForeach() {
         for (Car car : cars) {
             car.tryMove(Randoms.pickNumberInRange(0, 9));
         }
+        return Collections.unmodifiableList(cars);
+    }
+
+
+    public List<Car> getCars() {
         return Collections.unmodifiableList(cars);
     }
 }

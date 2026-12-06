@@ -4,7 +4,7 @@ import racingcar.exception.RacingException;
 
 import java.util.Objects;
 
-public class Car {
+public class Car implements Comparable<Car>{
 
 
     private final String name;
@@ -65,5 +65,14 @@ public class Car {
 
     public String getName() {
         return name;
+    }
+
+    @Override
+    public int compareTo(Car other) {
+        return Integer.compare(this.position, other.position);
+    }
+
+    public boolean isSamePosition(Car other) {
+        return position == other.position;
     }
 }

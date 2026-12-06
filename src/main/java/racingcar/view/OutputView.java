@@ -1,6 +1,7 @@
 package racingcar.view;
 
 import racingcar.model.Car;
+import racingcar.model.Result;
 import racingcar.view.io.Printer;
 
 import java.util.List;
@@ -38,5 +39,17 @@ public class OutputView {
         return Stream.generate(() -> "-")
                 .limit(position)
                 .collect(Collectors.joining());
+    }
+
+    public void printRacingResult(Result result) {
+        String winners = toWinner(result);
+        printer.printMessageUsingFormat("%s : %s","최종 우승자",winners);
+
+    }
+
+    private String toWinner(Result result){
+        return result.getResult().stream()
+                .map(Car::getName)
+                .collect(Collectors.joining(", "));
     }
 }
