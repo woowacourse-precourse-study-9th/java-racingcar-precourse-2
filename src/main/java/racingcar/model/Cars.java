@@ -2,7 +2,9 @@ package racingcar.model;
 
 import racingcar.exception.RacingException;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class Cars {
 
@@ -30,5 +32,10 @@ public class Cars {
         if(cars.size() != count){
             throw RacingException.DUPLICATED_CAR_NAME.makeException();
         }
+    }
+
+    public void foreach() {
+        cars.forEach(Car::tryMove);
+
     }
 }

@@ -1,5 +1,6 @@
 package racingcar.model;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.exception.RacingException;
 
 import java.util.Objects;
@@ -21,6 +22,25 @@ public class Car {
             throw RacingException.INVALID_CAR_NAME.makeException();
         }
     }
+
+
+
+    public void tryMove() {
+        int randomNumber = Randoms.pickNumberInRange(0,9);
+        if(isMove(randomNumber)){
+            move();
+        }
+    }
+
+    private boolean isMove(int number) {
+        return number >3;
+    }
+
+    public void move() {
+        position++;
+    }
+
+
 
     @Override
     public boolean equals(Object o) {
