@@ -3,9 +3,8 @@ package racingcar.model;
 import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.exception.RacingException;
 
-import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.function.Consumer;
 
 public class Cars {
 
@@ -35,9 +34,10 @@ public class Cars {
         }
     }
 
-    public void foreach() {
+    public List<Car> foreach() {
         for (Car car : cars) {
             car.tryMove(Randoms.pickNumberInRange(0, 9));
         }
+        return Collections.unmodifiableList(cars);
     }
 }

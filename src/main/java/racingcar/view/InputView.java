@@ -11,12 +11,12 @@ public class InputView {
     Reader reader = new Reader();
 
     public List<String> readCarNames() {
-        printer.printOutputMessage(OutputMessage.READ_CAR_NAMES_MESSAGE);
+        printer.printMessage(OutputMessage.READ_CAR_NAMES_MESSAGE);
         return reader.readCarNames(DELIMITER);
     }
 
     public int readTryCount() {
-        printer.printOutputMessage(OutputMessage.READ_TRY_COUNT_MESSAGE);
+        printer.printMessage(OutputMessage.READ_TRY_COUNT_MESSAGE);
 
         return reader.getInteger();
     }

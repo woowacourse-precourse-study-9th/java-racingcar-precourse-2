@@ -18,7 +18,7 @@ public class RacingController {
     public void run(){
         Cars cars = retryHandler.getOrRetry(this::readCarNames);
         TryCount tryCount = retryHandler.getOrRetry(this::readTryCount);
-
+        outputView.printResultMessage();
         while (tryCount.hasRemain()){
             racing(cars);
             tryCount.decrease();
@@ -27,7 +27,8 @@ public class RacingController {
     }
 
     private void racing(Cars cars) {
-        cars.foreach();
+        List<Car> carList = cars.foreach();
+        outputView.printRacing(carList);
     }
 
     private TryCount readTryCount() {

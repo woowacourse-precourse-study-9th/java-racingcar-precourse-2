@@ -5,6 +5,8 @@ import racingcar.exception.RacingException;
 import java.util.Objects;
 
 public class Car {
+
+
     private final String name;
 
 
@@ -59,5 +61,9 @@ public class Car {
 
     public int getPosition() {
         return position;
+    }
+
+    public String getName() {
+        return name;
     }
 }
