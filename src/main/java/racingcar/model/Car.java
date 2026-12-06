@@ -1,12 +1,13 @@
 package racingcar.model;
 
-import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.exception.RacingException;
 
 import java.util.Objects;
 
 public class Car {
     private final String name;
+
+
     private int position = 0;
 
     public Car(String name) {
@@ -25,8 +26,8 @@ public class Car {
 
 
 
-    public void tryMove() {
-        int randomNumber = Randoms.pickNumberInRange(0,9);
+    public void tryMove(int randomNumber ) {
+
         if(isMove(randomNumber)){
             move();
         }
@@ -36,7 +37,7 @@ public class Car {
         return number >3;
     }
 
-    public void move() {
+    private void move() {
         position++;
     }
 
@@ -54,5 +55,9 @@ public class Car {
     @Override
     public int hashCode() {
         return Objects.hash(name, position);
+    }
+
+    public int getPosition() {
+        return position;
     }
 }

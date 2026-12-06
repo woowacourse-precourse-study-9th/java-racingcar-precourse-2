@@ -1,5 +1,6 @@
 package racingcar.model;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.exception.RacingException;
 
 import java.util.ArrayList;
@@ -35,7 +36,8 @@ public class Cars {
     }
 
     public void foreach() {
-        cars.forEach(Car::tryMove);
-
+        for (Car car : cars) {
+            car.tryMove(Randoms.pickNumberInRange(0, 9));
+        }
     }
 }
