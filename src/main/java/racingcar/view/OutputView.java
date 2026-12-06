@@ -20,6 +20,7 @@ public class OutputView {
     }
 
     public void printResultMessage() {
+        newLine();
         printer.printMessage(OutputMessage.EXECUTE_RESULT_MESSAGE);
     }
 

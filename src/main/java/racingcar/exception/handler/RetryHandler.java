@@ -15,8 +15,6 @@ public class RetryHandler {
                 return supplier.get();
             } catch (IllegalArgumentException e){
                 outputView.printException(e);
-            } finally {
-                outputView.newLine();
             }
 
         }

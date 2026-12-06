@@ -12,6 +12,7 @@ public class InputView {
 
     public List<String> readCarNames() {
         printer.printMessage(OutputMessage.READ_CAR_NAMES_MESSAGE);
+
         return reader.readCarNames(DELIMITER);
     }
 
