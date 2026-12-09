@@ -19,7 +19,6 @@ public class CarRacingController {
 
     public void play() {
         Cars racingCars = retryUntilPass(this::readUserRacingCars);
-
         int tryCount = retryUntilPass(this::readUserTryCount);
 
         playRacing(tryCount, racingCars);
@@ -30,6 +29,7 @@ public class CarRacingController {
     private int readUserTryCount() {
         outputView.printAskTryCountMessage();
         int tryCount = inputView.readUserInputToInt();
+
         return tryCount;
     }
 
@@ -37,6 +37,7 @@ public class CarRacingController {
         outputView.printAskNameMessage();
         String names = inputView.readUserInput();
         Cars racingCars = Cars.from(names);
+
         return racingCars;
     }
 
@@ -44,10 +45,18 @@ public class CarRacingController {
         outputView.printMoveResultMessage();
 
         for (int count = 0; count < tryCount; count++) {
-            moveRacingCars(racingCars);
-            printCarStatus(racingCars);
-            outputView.printEmptyLine();
+            playOneRoundRacing(racingCars);
         }
+    }
+
+    private void playOneRoundRacing(Cars racingCars) {
+        moveRacingCars(racingCars);
+        printMoveResult(racingCars);
+    }
+
+    private void printMoveResult(Cars racingCars) {
+        printCarStatus(racingCars);
+        outputView.printEmptyLine();
     }
 
     private void moveRacingCars(Cars racingCars) {
