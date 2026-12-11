@@ -56,14 +56,14 @@
 ## 구현 및 제출 전 확인
 
 - [x] JDK 8에서 컴파일하고 실행한다.
-- [ ] NAVER 캠퍼스 핵데이 Java 코딩 컨벤션을 따른다.
-- [ ] 메서드는 15줄 이하로 작성하고 한 가지 역할만 담당하게 한다.
-- [ ] 조건문과 반복문의 들여쓰기 깊이를 최대 2단계로 유지한다.
-- [ ] 삼항 연산자, else, switch/case를 사용하지 않는다.
-- [ ] Application.main()을 실행 시작점으로 유지한다.
-- [ ] 제공된 Car를 활용하고 기본 생성자를 추가하지 않는다.
-- [ ] Car의 name과 position은 private으로 유지하고 setPosition()을 추가하지 않는다.
-- [ ] Randoms.pickNumberInRange()와 Console.readLine()을 사용한다.
-- [ ] 기능 단위로 테스트하고 기능 목록과 함께 커밋한다.
+- [x] NAVER 캠퍼스 핵데이 Java 코딩 컨벤션을 따른다.
+- [x] 메서드는 15줄 이하로 작성하고 한 가지 역할만 담당하게 한다.
+- [x] 조건문과 반복문의 들여쓰기 깊이를 최대 2단계로 유지한다.
+- [x] 삼항 연산자, else, switch/case를 사용하지 않는다.
+- [x] Application.main()을 실행 시작점으로 유지한다.
+- [x] 제공된 Car를 활용하고 기본 생성자를 추가하지 않는다.
+- [x] Car의 name과 position은 private으로 유지하고 setPosition()을 추가하지 않는다.
+- [x] Randoms.pickNumberInRange()와 Console.readLine()을 사용한다.
+- [x] 기능 단위로 테스트하고 기능 목록과 함께 커밋한다.
 - [x] 제공된 ApplicationTest와 추가 테스트가 모두 통과한다.
-- [ ] 출력 문구, 구분자, 공백, 줄바꿈을 실행 예시와 대조한다.
+- [x] 출력 문구, 구분자, 공백, 줄바꿈을 실행 예시와 대조한다.
