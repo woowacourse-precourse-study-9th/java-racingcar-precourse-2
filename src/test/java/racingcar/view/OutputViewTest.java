@@ -1,0 +1,92 @@
+package racingcar.view;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import racingcar.domain.Race;
+
+class OutputViewTest {
+	private static final String NEW_LINE = System.lineSeparator();
+
+	private PrintStream originalOut;
+	private PrintStream testOut;
+	private ByteArrayOutputStream capturedOutput;
+	private OutputView outputView;
+
+	@BeforeEach
+	void setUp() throws Exception {
+		originalOut = System.out;
+		capturedOutput = new ByteArrayOutputStream();
+		testOut = new PrintStream(capturedOutput, true, "UTF-8");
+		System.setOut(testOut);
+		outputView = new OutputView();
+	}
+
+	@AfterEach
+	void tearDown() {
+		System.setOut(originalOut);
+		testOut.close();
+	}
+
+	@Test
+	@DisplayName("실행 결과 제목 앞에는 빈 줄을 두고 제목 바로 다음 줄에 결과를 출력할 수 있다")
+	void printRaceStartWithLeadingBlankLine() throws Exception {
+		outputView.printRaceStart();
+
+		assertThat(output()).isEqualTo(NEW_LINE + "실행 결과" + NEW_LINE);
+	}
+
+	@Test
+	@DisplayName("위치가 0이면 콜론 뒤 공백은 유지하고 하이픈은 출력하지 않는다")
+	void printZeroPosition() throws Exception {
+		Race race = Race.from("pobi");
+
+		outputView.printRoundResult(race);
+
+		assertThat(output()).isEqualTo("pobi : " + NEW_LINE + NEW_LINE);
+	}
+
+	@Test
+	@DisplayName("입력 순서대로 이름과 현재 위치를 출력하고 라운드 뒤에 빈 줄을 둔다")
+	void printMixedPositionsInInputOrder() throws Exception {
+		Race race = Race.from("woni,pobi,jun");
+		List<Integer> numbers = new ArrayList<>(Arrays.asList(4, 3, 9));
+		race.moveRound(() -> numbers.remove(0));
+		race.moveRound(() -> 4);
+
+		outputView.printRoundResult(race);
+
+		String expected = String.join(NEW_LINE, "woni : --", "pobi : -", "jun : --", "") + NEW_LINE;
+		assertThat(output()).isEqualTo(expected);
+	}
+
+	@Test
+	@DisplayName("제목과 연속된 두 라운드의 빈 줄과 누적 위치를 정확히 출력한다")
+	void separateConsecutiveRoundsWithBlankLine() throws Exception {
+		Race race = Race.from("pobi,woni");
+		List<Integer> numbers = new ArrayList<>(Arrays.asList(4, 3, 3, 4));
+		outputView.printRaceStart();
+		race.moveRound(() -> numbers.remove(0));
+		outputView.printRoundResult(race);
+		race.moveRound(() -> numbers.remove(0));
+		outputView.printRoundResult(race);
+
+		String expected = String.join(NEW_LINE, "", "실행 결과", "pobi : -", "woni : ", "",
+			"pobi : -", "woni : -", "") + NEW_LINE;
+		assertThat(output()).isEqualTo(expected);
+	}
+
+	private String output() throws Exception {
+		return capturedOutput.toString("UTF-8");
+	}
+}
