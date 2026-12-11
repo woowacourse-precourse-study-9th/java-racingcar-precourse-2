@@ -43,7 +43,7 @@ class OutputViewTest {
 	void printRaceStartWithLeadingBlankLine() throws Exception {
 		outputView.printRaceStart();
 
-		assertThat(output()).isEqualTo(NEW_LINE + "실행 결과" + NEW_LINE);
+		assertThat(getOutput()).isEqualTo(NEW_LINE + "실행 결과" + NEW_LINE);
 	}
 
 	@Test
@@ -53,7 +53,7 @@ class OutputViewTest {
 
 		outputView.printRoundResult(race);
 
-		assertThat(output()).isEqualTo("pobi : " + NEW_LINE + NEW_LINE);
+		assertThat(getOutput()).isEqualTo("pobi : " + NEW_LINE + NEW_LINE);
 	}
 
 	@Test
@@ -67,7 +67,7 @@ class OutputViewTest {
 		outputView.printRoundResult(race);
 
 		String expected = String.join(NEW_LINE, "woni : --", "pobi : -", "jun : --", "") + NEW_LINE;
-		assertThat(output()).isEqualTo(expected);
+		assertThat(getOutput()).isEqualTo(expected);
 	}
 
 	@Test
@@ -83,7 +83,7 @@ class OutputViewTest {
 
 		String expected = String.join(NEW_LINE, "", "실행 결과", "pobi : -", "woni : ", "",
 			"pobi : -", "woni : -", "") + NEW_LINE;
-		assertThat(output()).isEqualTo(expected);
+		assertThat(getOutput()).isEqualTo(expected);
 	}
 
 	@Test
@@ -91,7 +91,7 @@ class OutputViewTest {
 	void printSingleWinner() throws Exception {
 		outputView.printWinners(Arrays.asList("pobi"));
 
-		assertThat(output()).isEqualTo("최종 우승자 : pobi" + NEW_LINE);
+		assertThat(getOutput()).isEqualTo("최종 우승자 : pobi" + NEW_LINE);
 	}
 
 	@Test
@@ -99,7 +99,7 @@ class OutputViewTest {
 	void printJointWinnersInOrder() throws Exception {
 		outputView.printWinners(Arrays.asList("zeta", "pobi", "alpha"));
 
-		assertThat(output()).isEqualTo("최종 우승자 : zeta, pobi, alpha" + NEW_LINE);
+		assertThat(getOutput()).isEqualTo("최종 우승자 : zeta, pobi, alpha" + NEW_LINE);
 	}
 
 	@Test
@@ -113,10 +113,10 @@ class OutputViewTest {
 
 		String expected = String.join(NEW_LINE, "pobi : ", "woni : ", "",
 			"최종 우승자 : pobi, woni") + NEW_LINE;
-		assertThat(output()).isEqualTo(expected);
+		assertThat(getOutput()).isEqualTo(expected);
 	}
 
-	private String output() throws Exception {
+	private String getOutput() throws Exception {
 		return capturedOutput.toString("UTF-8");
 	}
 }

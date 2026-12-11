@@ -58,17 +58,17 @@ class RacingControllerTest {
 	void acceptValidNames() throws Exception {
 		runController("pobi,woni", "5");
 
-		assertThat(output()).isEqualTo(PROMPT + NEW_LINE + COUNT_PROMPT + NEW_LINE + stoppedRaceOutput(5));
+		assertThat(getOutput()).isEqualTo(PROMPT + NEW_LINE + COUNT_PROMPT + NEW_LINE + createStoppedRaceOutput(5));
 	}
 
 	@ParameterizedTest(name = "{index}: 입력=[{0}]")
-	@MethodSource("invalidNames")
+	@MethodSource("provideInvalidNames")
 	@DisplayName("잘못된 이름이면 오류를 출력하고 정상 이름을 다시 입력받는다")
 	void retryAfterInvalidNames(String invalidInput, String errorMessage) throws Exception {
 		runController(invalidInput, "pobi,woni", "5");
 
 		String expected = String.join(NEW_LINE, PROMPT, errorMessage, PROMPT, COUNT_PROMPT) + NEW_LINE;
-		assertThat(output()).isEqualTo(expected + stoppedRaceOutput(5));
+		assertThat(getOutput()).isEqualTo(expected + createStoppedRaceOutput(5));
 	}
 
 	@Test
@@ -79,18 +79,18 @@ class RacingControllerTest {
 		String expected = String.join(NEW_LINE, PROMPT,
 			"[ERROR] 자동차 이름은 중복될 수 없습니다.", PROMPT,
 			"[ERROR] 자동차 이름은 비어 있을 수 없습니다.", PROMPT, COUNT_PROMPT) + NEW_LINE;
-		assertThat(output()).isEqualTo(expected + stoppedRaceOutput(5));
+		assertThat(getOutput()).isEqualTo(expected + createStoppedRaceOutput(5));
 	}
 
 	@ParameterizedTest(name = "{index}: 횟수=[{0}]")
-	@MethodSource("invalidCounts")
+	@MethodSource("provideInvalidCounts")
 	@DisplayName("횟수가 잘못되면 이름은 다시 묻지 않고 횟수만 재입력받는다")
 	void retryOnlyAttemptCount(String invalidInput, String errorMessage) throws Exception {
 		runController("pobi,woni", invalidInput, "5");
 
 		String expected = String.join(NEW_LINE, PROMPT, COUNT_PROMPT,
 			errorMessage, COUNT_PROMPT) + NEW_LINE;
-		assertThat(output()).isEqualTo(expected + stoppedRaceOutput(5));
+		assertThat(getOutput()).isEqualTo(expected + createStoppedRaceOutput(5));
 	}
 
 	@Test
@@ -101,7 +101,7 @@ class RacingControllerTest {
 		String expected = String.join(NEW_LINE, PROMPT, COUNT_PROMPT,
 			"[ERROR] 시도 횟수는 숫자여야 합니다.", COUNT_PROMPT,
 			"[ERROR] 시도 횟수는 1 이상이어야 합니다.", COUNT_PROMPT) + NEW_LINE;
-		assertThat(output()).isEqualTo(expected + stoppedRaceOutput(5));
+		assertThat(getOutput()).isEqualTo(expected + createStoppedRaceOutput(5));
 	}
 
 	@Test
@@ -112,7 +112,7 @@ class RacingControllerTest {
 		String expected = String.join(NEW_LINE, PROMPT,
 			"[ERROR] 자동차 이름은 중복될 수 없습니다.", PROMPT, COUNT_PROMPT,
 			"[ERROR] 시도 횟수는 1 이상이어야 합니다.", COUNT_PROMPT) + NEW_LINE;
-		assertThat(output()).isEqualTo(expected + stoppedRaceOutput(5));
+		assertThat(getOutput()).isEqualTo(expected + createStoppedRaceOutput(5));
 	}
 
 	@Test
@@ -124,7 +124,7 @@ class RacingControllerTest {
 
 		String expected = String.join(NEW_LINE, PROMPT, COUNT_PROMPT, "", "실행 결과",
 			"pobi : -", "woni : ", "", "최종 우승자 : pobi") + NEW_LINE;
-		assertThat(output()).isEqualTo(expected);
+		assertThat(getOutput()).isEqualTo(expected);
 		assertThat(numbers).isEmpty();
 	}
 
@@ -138,7 +138,7 @@ class RacingControllerTest {
 		String expected = String.join(NEW_LINE, PROMPT, COUNT_PROMPT, "", "실행 결과",
 			"pobi : -", "woni : ", "", "pobi : -", "woni : -", "",
 			"pobi : --", "woni : -", "", "최종 우승자 : pobi") + NEW_LINE;
-		assertThat(output()).isEqualTo(expected);
+		assertThat(getOutput()).isEqualTo(expected);
 		assertThat(numbers).isEmpty();
 	}
 
@@ -152,7 +152,7 @@ class RacingControllerTest {
 			String expected = String.join(NEW_LINE, PROMPT, COUNT_PROMPT, "", "실행 결과",
 				"pobi : -", "woni : ", "", "pobi : -", "woni : -", "",
 				"최종 우승자 : pobi, woni") + NEW_LINE;
-			assertThat(output()).isEqualTo(expected);
+			assertThat(getOutput()).isEqualTo(expected);
 		}, 4, 3, 3, 9);
 	}
 
@@ -165,7 +165,7 @@ class RacingControllerTest {
 
 		String expected = String.join(NEW_LINE, PROMPT, COUNT_PROMPT, "", "실행 결과",
 			"zeta : -", "pobi : ", "alpha : -", "", "최종 우승자 : zeta, alpha") + NEW_LINE;
-		assertThat(output()).isEqualTo(expected);
+		assertThat(getOutput()).isEqualTo(expected);
 		assertThat(numbers).isEmpty();
 	}
 
@@ -183,17 +183,17 @@ class RacingControllerTest {
 		System.setIn(new ByteArrayInputStream(input));
 	}
 
-	private String output() {
+	private String getOutput() {
 		return new String(capturedOutput.toByteArray(), StandardCharsets.UTF_8);
 	}
 
-	private String stoppedRaceOutput(int rounds) {
+	private String createStoppedRaceOutput(int rounds) {
 		String round = "pobi : " + NEW_LINE + "woni : " + NEW_LINE + NEW_LINE;
 		return NEW_LINE + "실행 결과" + NEW_LINE + String.join("", Collections.nCopies(rounds, round))
 			+ "최종 우승자 : pobi, woni" + NEW_LINE;
 	}
 
-	static Stream<Arguments> invalidNames() {
+	static Stream<Arguments> provideInvalidNames() {
 		return Stream.of(
 			Arguments.of("pobi,abcdef", "[ERROR] 자동차 이름은 5자 이하여야 합니다."),
 			Arguments.of("pobi,pobi", "[ERROR] 자동차 이름은 중복될 수 없습니다."),
@@ -205,7 +205,7 @@ class RacingControllerTest {
 		);
 	}
 
-	static Stream<Arguments> invalidCounts() {
+	static Stream<Arguments> provideInvalidCounts() {
 		return Stream.of(
 			Arguments.of("abc", "[ERROR] 시도 횟수는 숫자여야 합니다."),
 			Arguments.of("0", "[ERROR] 시도 횟수는 1 이상이어야 합니다."),
