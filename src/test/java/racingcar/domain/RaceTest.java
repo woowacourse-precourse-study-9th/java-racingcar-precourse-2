@@ -124,6 +124,85 @@ class RaceTest {
 		assertThat(race.getCarPositions()).containsExactly(1, 1);
 	}
 
+	@Test
+	@DisplayName("가장 멀리 이동한 자동차 한 대를 단독 우승자로 선택한다")
+	void findSingleWinner() {
+		Race race = Race.from("woni,pobi,jun");
+		List<Integer> numbers = new ArrayList<>(Arrays.asList(3, 4, 3));
+		race.moveRound(() -> numbers.remove(0));
+
+		assertThat(race.getWinnerNames()).containsExactly("pobi");
+	}
+
+	@Test
+	@DisplayName("최고 위치의 자동차만 공동 우승자로 선택하고 입력 순서를 유지한다")
+	void preserveInputOrderForJointWinners() {
+		Race race = Race.from("zeta,pobi,alpha");
+		List<Integer> numbers = new ArrayList<>(Arrays.asList(4, 3, 9));
+		race.moveRound(() -> numbers.remove(0));
+
+		assertThat(race.getWinnerNames()).containsExactly("zeta", "alpha");
+	}
+
+	@Test
+	@DisplayName("모든 자동차가 정지하면 입력 순서대로 모두 공동 우승자가 된다")
+	void selectAllWinnersWhenAllCarsStop() {
+		Race race = Race.from("woni,pobi,jun");
+		race.moveRound(() -> 0);
+		race.moveRound(() -> 3);
+
+		assertThat(race.getWinnerNames()).containsExactly("woni", "pobi", "jun");
+	}
+
+	@Test
+	@DisplayName("모든 자동차의 이동 거리가 같으면 모두 공동 우승자가 된다")
+	void selectAllWinnersAtSamePositivePosition() {
+		Race race = Race.from("woni,pobi,jun");
+		race.moveRound(() -> 4);
+
+		assertThat(race.getWinnerNames()).containsExactly("woni", "pobi", "jun");
+	}
+
+	@ParameterizedTest
+	@ValueSource(ints = {0, 4})
+	@DisplayName("자동차가 한 대이면 이동 여부와 관계없이 그 자동차가 우승한다")
+	void selectOnlyCarAsWinner(int randomNumber) {
+		Race race = Race.from("pobi");
+		race.moveRound(() -> randomNumber);
+
+		assertThat(race.getWinnerNames()).containsExactly("pobi");
+	}
+
+	@Test
+	@DisplayName("초기 선두가 아니라 모든 라운드의 최종 누적 위치로 우승자를 판단한다")
+	void judgeWinnerUsingFinalPositions() {
+		Race race = Race.from("pobi,woni,jun");
+		List<Integer> numbers = new ArrayList<>(Arrays.asList(4, 3, 3, 3, 4, 4, 3, 4, 3));
+		NumberGenerator numberGenerator = () -> numbers.remove(0);
+		race.moveRound(numberGenerator);
+		assertThat(race.getWinnerNames()).containsExactly("pobi");
+
+		race.moveRound(numberGenerator);
+		race.moveRound(numberGenerator);
+
+		assertThat(race.getWinnerNames()).containsExactly("woni");
+	}
+
+	@Test
+	@DisplayName("반환한 우승자 목록은 변경할 수 없고 이후 경주에도 이전 조회 결과를 유지한다")
+	void protectWinnerSnapshot() {
+		Race race = Race.from("pobi,woni");
+		race.moveRound(() -> 3);
+		List<String> winners = race.getWinnerNames();
+		List<Integer> numbers = new ArrayList<>(Arrays.asList(4, 3));
+
+		race.moveRound(() -> numbers.remove(0));
+
+		assertThatThrownBy(winners::clear).isInstanceOf(UnsupportedOperationException.class);
+		assertThat(winners).containsExactly("pobi", "woni");
+		assertThat(race.getWinnerNames()).containsExactly("pobi");
+	}
+
 	private void assertInvalidInput(String input) {
 		assertThatThrownBy(() -> Race.from(input))
 			.isInstanceOf(IllegalArgumentException.class)

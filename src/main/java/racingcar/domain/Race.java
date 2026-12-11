@@ -46,6 +46,22 @@ public class Race {
 		return Collections.unmodifiableList(positions);
 	}
 
+	public List<String> getWinnerNames() {
+		int maxPosition = findMaxPosition();
+		List<String> winners = cars.stream()
+			.filter(car -> car.getPosition() == maxPosition)
+			.map(Car::getName)
+			.collect(Collectors.toList());
+		return Collections.unmodifiableList(winners);
+	}
+
+	private int findMaxPosition() {
+		return cars.stream()
+			.mapToInt(Car::getPosition)
+			.max()
+			.getAsInt();
+	}
+
 	private static void validateInput(String input) {
 		if (input == null) {
 			throw new IllegalArgumentException("[ERROR] 자동차 이름을 입력해야 합니다.");
