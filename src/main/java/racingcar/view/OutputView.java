@@ -31,6 +31,10 @@ public class OutputView {
 		System.out.println();
 	}
 
+	public void printWinners(List<String> winnerNames) {
+		System.out.println("최종 우승자 : " + String.join(", ", winnerNames));
+	}
+
 	private String formatPosition(int position) {
 		StringBuilder marks = new StringBuilder();
 		for (int step = 0; step < position; step++) {

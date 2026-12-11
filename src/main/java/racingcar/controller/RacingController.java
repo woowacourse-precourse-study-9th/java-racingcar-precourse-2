@@ -21,6 +21,7 @@ public class RacingController {
 		Race race = readRace();
 		AttemptCount attemptCount = readAttemptCount();
 		playRace(race, attemptCount);
+		outputView.printWinners(race.getWinnerNames());
 	}
 
 	private void playRace(Race race, AttemptCount attemptCount) {

@@ -86,6 +86,36 @@ class OutputViewTest {
 		assertThat(output()).isEqualTo(expected);
 	}
 
+	@Test
+	@DisplayName("단독 우승자는 구분자나 여분 공백 없이 출력하고 줄바꿈한다")
+	void printSingleWinner() throws Exception {
+		outputView.printWinners(Arrays.asList("pobi"));
+
+		assertThat(output()).isEqualTo("최종 우승자 : pobi" + NEW_LINE);
+	}
+
+	@Test
+	@DisplayName("공동 우승자는 전달받은 순서대로 쉼표와 공백 하나로 연결한다")
+	void printJointWinnersInOrder() throws Exception {
+		outputView.printWinners(Arrays.asList("zeta", "pobi", "alpha"));
+
+		assertThat(output()).isEqualTo("최종 우승자 : zeta, pobi, alpha" + NEW_LINE);
+	}
+
+	@Test
+	@DisplayName("마지막 라운드와 최종 우승자 사이에는 빈 줄 하나만 둔다")
+	void separateLastRoundAndWinnersWithOneBlankLine() throws Exception {
+		Race race = Race.from("pobi,woni");
+		race.moveRound(() -> 3);
+
+		outputView.printRoundResult(race);
+		outputView.printWinners(race.getWinnerNames());
+
+		String expected = String.join(NEW_LINE, "pobi : ", "woni : ", "",
+			"최종 우승자 : pobi, woni") + NEW_LINE;
+		assertThat(output()).isEqualTo(expected);
+	}
+
 	private String output() throws Exception {
 		return capturedOutput.toString("UTF-8");
 	}

@@ -123,7 +123,7 @@ class RacingControllerTest {
 		runController(() -> numbers.remove(0), "pobi,woni", "1");
 
 		String expected = String.join(NEW_LINE, PROMPT, COUNT_PROMPT, "", "실행 결과",
-			"pobi : -", "woni : ", "") + NEW_LINE;
+			"pobi : -", "woni : ", "", "최종 우승자 : pobi") + NEW_LINE;
 		assertThat(output()).isEqualTo(expected);
 		assertThat(numbers).isEmpty();
 	}
@@ -137,7 +137,7 @@ class RacingControllerTest {
 
 		String expected = String.join(NEW_LINE, PROMPT, COUNT_PROMPT, "", "실행 결과",
 			"pobi : -", "woni : ", "", "pobi : -", "woni : -", "",
-			"pobi : --", "woni : -", "") + NEW_LINE;
+			"pobi : --", "woni : -", "", "최종 우승자 : pobi") + NEW_LINE;
 		assertThat(output()).isEqualTo(expected);
 		assertThat(numbers).isEmpty();
 	}
@@ -150,9 +150,23 @@ class RacingControllerTest {
 			Application.main(new String[0]);
 
 			String expected = String.join(NEW_LINE, PROMPT, COUNT_PROMPT, "", "실행 결과",
-				"pobi : -", "woni : ", "", "pobi : -", "woni : -", "") + NEW_LINE;
+				"pobi : -", "woni : ", "", "pobi : -", "woni : -", "",
+				"최종 우승자 : pobi, woni") + NEW_LINE;
 			assertThat(output()).isEqualTo(expected);
 		}, 4, 3, 3, 9);
+	}
+
+	@Test
+	@DisplayName("최고 위치의 공동 우승자만 입력 순서대로 마지막에 한 번 출력한다")
+	void printOnlyJointWinnersAfterLastRound() throws Exception {
+		List<Integer> numbers = new ArrayList<>(Arrays.asList(4, 3, 9));
+
+		runController(() -> numbers.remove(0), "zeta,pobi,alpha", "1");
+
+		String expected = String.join(NEW_LINE, PROMPT, COUNT_PROMPT, "", "실행 결과",
+			"zeta : -", "pobi : ", "alpha : -", "", "최종 우승자 : zeta, alpha") + NEW_LINE;
+		assertThat(output()).isEqualTo(expected);
+		assertThat(numbers).isEmpty();
 	}
 
 	private void runController(String... inputs) {
@@ -175,7 +189,8 @@ class RacingControllerTest {
 
 	private String stoppedRaceOutput(int rounds) {
 		String round = "pobi : " + NEW_LINE + "woni : " + NEW_LINE + NEW_LINE;
-		return NEW_LINE + "실행 결과" + NEW_LINE + String.join("", Collections.nCopies(rounds, round));
+		return NEW_LINE + "실행 결과" + NEW_LINE + String.join("", Collections.nCopies(rounds, round))
+			+ "최종 우승자 : pobi, woni" + NEW_LINE;
 	}
 
 	static Stream<Arguments> invalidNames() {
