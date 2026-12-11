@@ -2,21 +2,33 @@ package racingcar.controller;
 
 import racingcar.domain.AttemptCount;
 import racingcar.domain.Race;
+import racingcar.generator.NumberGenerator;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
 public class RacingController {
 	private final InputView inputView;
 	private final OutputView outputView;
+	private final NumberGenerator numberGenerator;
 
-	public RacingController(InputView inputView, OutputView outputView) {
+	public RacingController(InputView inputView, OutputView outputView, NumberGenerator numberGenerator) {
 		this.inputView = inputView;
 		this.outputView = outputView;
+		this.numberGenerator = numberGenerator;
 	}
 
 	public void run() {
 		Race race = readRace();
 		AttemptCount attemptCount = readAttemptCount();
+		playRace(race, attemptCount);
+	}
+
+	private void playRace(Race race, AttemptCount attemptCount) {
+		outputView.printRaceStart();
+		for (int round = 0; round < attemptCount.getCount(); round++) {
+			race.moveRound(numberGenerator);
+			outputView.printRoundResult(race);
+		}
 	}
 
 	private Race readRace() {
