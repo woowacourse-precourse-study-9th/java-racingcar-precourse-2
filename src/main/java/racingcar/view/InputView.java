@@ -6,4 +6,8 @@ public class InputView {
 	public String readCarNames() {
 		return Console.readLine();
 	}
+
+	public String readAttemptCount() {
+		return Console.readLine();
+	}
 }
