@@ -7,6 +7,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import racingcar.generator.NumberGenerator;
+
 public class Race {
 	private static final String NAME_DELIMITER = ",";
 
@@ -29,6 +31,19 @@ public class Race {
 			.map(Car::getName)
 			.collect(Collectors.toList());
 		return Collections.unmodifiableList(names);
+	}
+
+	public void moveRound(NumberGenerator numberGenerator) {
+		for (Car car : cars) {
+			car.move(numberGenerator.generate());
+		}
+	}
+
+	public List<Integer> getCarPositions() {
+		List<Integer> positions = cars.stream()
+			.map(Car::getPosition)
+			.collect(Collectors.toList());
+		return Collections.unmodifiableList(positions);
 	}
 
 	private static void validateInput(String input) {

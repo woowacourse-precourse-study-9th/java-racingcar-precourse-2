@@ -3,12 +3,16 @@ package racingcar.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+
+import racingcar.generator.NumberGenerator;
 
 class RaceTest {
 	@Test
@@ -64,6 +68,60 @@ class RaceTest {
 
 		assertThatThrownBy(names::clear).isInstanceOf(UnsupportedOperationException.class);
 		assertThat(race.getCarNames()).containsExactly("pobi", "woni");
+	}
+
+	@Test
+	@DisplayName("한 라운드에서 입력 순서대로 자동차마다 숫자를 정확히 한 번 생성한다")
+	void generateOnceForEachCarInOrder() {
+		Race race = Race.from("woni,pobi,jun");
+		List<Integer> numbers = new ArrayList<>(Arrays.asList(4, 3, 9));
+		NumberGenerator numberGenerator = () -> numbers.remove(0);
+
+		race.moveRound(numberGenerator);
+
+		assertThat(race.getCarNames()).containsExactly("woni", "pobi", "jun");
+		assertThat(race.getCarPositions()).containsExactly(1, 0, 1);
+		assertThat(numbers).isEmpty();
+	}
+
+	@Test
+	@DisplayName("라운드마다 각 자동차의 숫자를 새로 생성하고 위치를 누적한다")
+	void accumulatePositionsAcrossRounds() {
+		Race race = Race.from("pobi,woni");
+		List<Integer> numbers = new ArrayList<>(Arrays.asList(4, 3, 3, 9));
+		NumberGenerator numberGenerator = () -> numbers.remove(0);
+
+		race.moveRound(numberGenerator);
+		assertThat(race.getCarPositions()).containsExactly(1, 0);
+		race.moveRound(numberGenerator);
+
+		assertThat(race.getCarPositions()).containsExactly(1, 1);
+		assertThat(numbers).isEmpty();
+	}
+
+	@Test
+	@DisplayName("모든 자동차가 정지 조건이면 각 위치는 0으로 유지된다")
+	void keepAllCarsStopped() {
+		Race race = Race.from("pobi,woni");
+		List<Integer> numbers = new ArrayList<>(Arrays.asList(0, 3));
+
+		race.moveRound(() -> numbers.remove(0));
+
+		assertThat(race.getCarPositions()).containsExactly(0, 0);
+		assertThat(numbers).isEmpty();
+	}
+
+	@Test
+	@DisplayName("조회한 위치 목록은 변경할 수 없으며 조회 시점의 값을 유지한다")
+	void protectPositionSnapshot() {
+		Race race = Race.from("pobi,woni");
+		List<Integer> positions = race.getCarPositions();
+
+		race.moveRound(() -> 4);
+
+		assertThatThrownBy(positions::clear).isInstanceOf(UnsupportedOperationException.class);
+		assertThat(positions).containsExactly(0, 0);
+		assertThat(race.getCarPositions()).containsExactly(1, 1);
 	}
 
 	private void assertInvalidInput(String input) {
