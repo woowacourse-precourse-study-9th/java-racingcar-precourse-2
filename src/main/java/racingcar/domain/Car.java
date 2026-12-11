@@ -11,6 +11,10 @@ public class Car {
 		this.name = name;
 	}
 
+	public String getName() {
+		return name;
+	}
+
 	private void validateName(String name) {
 		if (name == null || name.isEmpty()) {
 			throw new IllegalArgumentException("[ERROR] 자동차 이름은 비어 있을 수 없습니다.");
